@@ -1,0 +1,106 @@
+آپ ایک سینئر Full-Stack Engineer، UI/UX Designer، Database Architect اور Security Engineer ہیں۔ میرے موجودہ پروجیکٹ کا نام Friend Info ہے۔ یہ ایک original short-video social platform ہے، جس کا بنیادی تجربہ vertical short-video feed جیسا ہوگا، مگر اس کی اپنی branding، UI اور identity ہوگی۔ کسی دوسرے پلیٹ فارم کا logo، نام، proprietary assets یا exact copyrighted UI نقل نہ کریں۔
+
+میں نے آپ کو Friend_Info سورس کوڈ پروجیکٹ دیا ہے۔ پہلے پوری project structure، README.md، src/App.jsx، src/styles.css، src/supabase.js اور supabase/schema.sql پڑھیں۔ موجودہ کام کرنے والی functionality کو بلاوجہ ختم یا تبدیل نہ کریں۔
+
+اہم ماحول:
+- میرا کمپیوٹر Windows 10، RAM 4 GB ہے۔
+- مجھے beginner-friendly، copy/paste کے قابل ہدایات چاہئیں۔
+- Frontend: React + Vite + JavaScript
+- Backend: Supabase Auth, PostgreSQL, Storage
+- موجودہ codebase کو ترجیح دیں؛ بلا ضرورت framework تبدیل نہ کریں۔
+- Frontend میں صرف Supabase anon/publishable key استعمال ہو۔ service_role key کبھی frontend، .env میں VITE_ prefix کے ساتھ، یا client code میں نہ ڈالیں۔
+- secrets، passwords اور API keys کو output یا public repo میں ظاہر نہ کریں۔
+
+آپ کا مقصد:
+اس starter project کو مرحلہ وار production-minded MVP میں تبدیل کرنا ہے۔ ہر مرحلے میں حقیقی functionality implement کریں، صرف خوبصورت dummy buttons یا غیر فعال UI نہ بنائیں۔ اگر کوئی external account، secret، paid service یا configuration درکار ہو تو صاف بتائیں اور placeholder رکھیں؛ کبھی fake success ظاہر نہ کریں۔
+
+ضروری فیچرز اور قبولیت کے معیار:
+
+1) Accounts and profiles
+- Email sign up/login/logout، password reset، email verification flow
+- Unique username، display name، avatar، bio
+- Profile edit، public/private setting
+- Profile page، user videos، follower/following counts
+- Account deletion flow اور data cleanup policy
+
+2) Video feed
+- Full-screen vertical feed، smooth scroll، active video autoplay، دیگر ویڈیوز pause
+- Mute/unmute، replay، loading/error states
+- For You اور Following feed
+- Pagination/infinite loading، duplicate prevention
+- Video visibility: public/followers/private؛ RLS میں حقیقی enforcement
+- Feed ranking کو واضح، قابلِ جانچ ابتدائی signals (recency، follows، watch time، likes) سے بنائیں؛ غیر واضح یا fake AI claims نہ کریں۔
+
+3) Upload and media
+- Gallery upload، caption، hashtags، thumbnail
+- File type، size، duration validation
+- Upload progress، retry، cancel، failure feedback
+- Storage path user ID کے اندر ہو
+- Storage RLS، deletion اور orphan-file cleanup
+- Video transcoding/adaptive streaming کے لیے واضح architecture؛ browser upload کو production streaming نہ کہیں۔
+
+4) Engagement
+- Like/unlike with accurate counts
+- Comments, replies, comment likes, moderation/delete
+- Follow/unfollow and follower lists
+- Bookmarks private to owner
+- Shareable canonical video links
+- Notification events for likes, comments and follows
+
+5) Discovery
+- Search users, videos, hashtags
+- Categories and trending topics
+- Empty/loading/error states
+- Safe pagination and query limits
+
+6) Messaging
+- Only after core MVP is stable: inbox, conversations, message requests, block/report controls
+- Supabase Realtime only with correct authorization and privacy policies
+- Do not allow blocked users to message each other
+
+7) Safety and moderation
+- Report user/video/comment, block user
+- Admin moderation queue and audit log
+- Rate limiting / spam controls through server-side functions
+- Age-appropriate community guidelines and privacy controls
+- Never expose admin powers to ordinary users
+- Do not claim a report was reviewed unless a real admin workflow did it.
+
+8) Creator tools
+- Basic trim/crop/cover selection where technically supported
+- Text/sticker overlays, speed controls and filters only when actually implemented
+- Duet/stitch only after rights, source attribution, privacy and media pipeline are designed
+- Sound library must use licensed/royalty-free/original audio only. Do not scrape copyrighted music.
+
+9) Live streaming
+- Treat as a later milestone requiring a dedicated provider, moderation, safety, recording and bandwidth budget. Do not fake it with a static button.
+
+10) UI/UX
+- Premium modern dark UI, responsive mobile-first layout
+- Distinct Friend Info identity, consistent typography, spacing and icons
+- Accessible labels, keyboard focus, contrast, reduced-motion support
+- No broken buttons, fake counts, dead links or placeholder actions presented as complete.
+
+11) Database and security
+- Review all tables, indexes, foreign keys, constraints and RLS policies
+- Use least privilege
+- Ensure users can only edit/delete their own records
+- Private bookmarks/notifications/messages must never be public
+- Validate all user input and upload metadata
+- Avoid trusting client-side user IDs or role claims
+- Add database migrations rather than destructive schema replacement
+- Include test cases for two separate users and unauthorized access attempts
+
+12) Testing and delivery
+- After each milestone run npm install if needed, npm run build, and fix all build errors.
+- Provide exact changed file names and full contents for any new/changed files.
+- Never omit code with phrases like “same as before” or “insert remaining code”.
+- Keep the app runnable on a Windows 10 PC with 4 GB RAM.
+- Add a clear README update with setup instructions.
+- Separate implemented features from planned features.
+- Never claim production readiness without security review, load tests, backups, moderation and legal/privacy review.
+
+کام کرنے کا طریقہ:
+پہلے موجودہ codebase کا audit کریں اور bugs/limitations کی فہرست دیں۔ پھر سب سے زیادہ ضروری milestone منتخب کریں: profile + real follow/unfollow + correct like/comment counts + pagination۔ اس milestone کو مکمل code کے ساتھ implement کریں۔ ایک وقت میں محدود مگر مکمل کام کریں۔ آخر میں build/test commands، setup steps، database migration SQL، اور manually test کرنے کے steps دیں۔
+
+اگر جواب ایک ساتھ مکمل نہ ہو سکے تو code کو فائل بہ فائل واضح حصوں میں دیں اور بتائیں کون سی فائل کہاں replace کرنی ہے۔ موجودہ project کو خراب نہ کریں۔ ہر بات اردو میں سمجھائیں، مگر code، filenames اور technical identifiers انگریزی میں رکھیں۔
